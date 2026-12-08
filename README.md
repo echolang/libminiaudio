@@ -9,7 +9,7 @@ If you know `ma_engine_init` and `ma_sound_start`, you know `ma::Engine::create`
 From your project directory:
 
 ```bash
-epm add echolang/libminiaudio --git https://github.com/echolang/libminiaudio --range ^0.1
+epm add echolang/libminiaudio
 ```
 
 That writes a `#[requires:]` line and vendors the sources. Echo sees the `ma` namespace as soon as the module loads.
