@@ -194,6 +194,14 @@ public class Sound
         return okOr(cSoundSeek($this->raw(), $frame));
     }
 
+    /**
+     * `seek` in seconds, whatever rate the sound was made at.
+     */
+    public function seek(seconds: float32 $seconds) : status<Error>
+    {
+        return okOr(cSoundSeekSecond($this->raw(), $seconds));
+    }
+
     public function cursor() : result<uint64, Error>
     {
         uint64 $n = 0;
