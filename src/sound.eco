@@ -216,6 +216,19 @@ public class Sound
         return takeU64($code, $n);
     }
 
+    /**
+     * Channels of the sound itself, 1 for a mono file, whatever the engine mixes to. 0 when it has none to say.
+     */
+    public const function channels() : uint32
+    {
+        uint32 $n = 0;
+        if (cSoundFormat($this->raw(), null, &$n, null, null, 0) != 0) {
+            return 0;
+        }
+
+        return $n;
+    }
+
     public function setPosition(Vec3 $position) : void
     {
         cSoundSetPosition($this->raw(), $position->x, $position->y, $position->z);

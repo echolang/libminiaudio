@@ -140,6 +140,14 @@ extern {
     function ma_sound_seek_to_pcm_frame as cSoundSeek(ptr<eco_ma_sound> $sound, uint64 $frame) : int32;
     function ma_sound_seek_to_second as cSoundSeekSecond(ptr<eco_ma_sound> $sound, float32 $second) : int32;
     function ma_sound_get_cursor_in_pcm_frames as cSoundCursor(ptr<eco_ma_sound> $sound, ptr<uint64> $out) : int32;
+    function ma_sound_get_data_format as cSoundFormat(
+        ptr<eco_ma_sound> $sound,
+        ptr<int32> $format,
+        ptr<uint32> $channels,
+        ptr<uint32> $sampleRate,
+        ptr<uint8> $map,
+        usize $mapSize
+    ) : int32;
     function ma_sound_get_length_in_pcm_frames as cSoundLength(ptr<eco_ma_sound> $sound, ptr<uint64> $out) : int32;
     function ma_sound_set_position as cSoundSetPosition(
         ptr<eco_ma_sound> $sound,

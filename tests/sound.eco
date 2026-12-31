@@ -245,3 +245,13 @@ test spatial_position
     ma::Vec3 $p = $sound->position();
     assert($p->x > 3.9f && $p->x < 4.1f);
 }
+
+test sine_has_two_channels
+{
+    ma::Engine $engine = offlineEngine();
+    ma::Sound $sound = guard $engine->sound(sinePath()) else ($e) {
+        die("{$e}");
+    }
+
+    assert($sound->channels() == 2);
+}
